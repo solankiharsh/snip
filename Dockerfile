@@ -25,8 +25,6 @@ COPY --from=builder /snip/snip.bin /snip/config.toml.sample ./
 COPY --from=frontend-builder /frontend/dist ./frontend/dist
 COPY docker-entrypoint.sh ./
 RUN chmod +x docker-entrypoint.sh && mkdir -p /etc/snip && cp config.toml.sample /etc/snip/config.toml
-# Define data volumes
-VOLUME ["/etc/snip"]
 # Entrypoint sets SERVER_ADDRESS from PORT (Railway / PaaS) then runs the binary
 EXPOSE 8085
 CMD ["./docker-entrypoint.sh"]
