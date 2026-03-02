@@ -27,7 +27,7 @@ jobs:
       has_prod: ${{ steps.set-outputs.outputs.has_prod }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0 # Fetch all history to properly detect changed files
 
@@ -63,7 +63,7 @@ jobs:
         working-directory: ./deployment/terraform/dev
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
         with:
           ref: ${{ github.ref }}
           fetch-depth: 0
@@ -160,7 +160,7 @@ jobs:
         working-directory: ./deployment/terraform/prod
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
         with:
           ref: ${{ github.ref }}
           fetch-depth: 0
@@ -257,7 +257,7 @@ jobs:
         working-directory: ./deployment/terraform/dev
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0 # Fetches all history for all tags
 
@@ -311,7 +311,7 @@ jobs:
         working-directory: ./deployment/terraform/prod
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0 # Fetches all history for all tags
 
