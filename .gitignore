@@ -1,0 +1,14 @@
+*.bin
+config.toml
+*.zip
+.arcconfig
+dist/
+vendors/
+.env
+
+
+.vscode/
+debug
+lil.bin
+lil
+docs/ANNOUNCEMENT.md

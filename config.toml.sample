@@ -1,0 +1,47 @@
+# Base URL used to generate short URLs in responses.
+# Can be overridden by BASE_URL environment variable (from AWS Secrets Manager in production).
+# For local development: http://localhost:8085
+# For production: https://snip-dev.deriv.ai (or https://snip.deriv.ai for prod)
+base_url = "http://localhost:8085"
+
+# Length of the short URL.
+# 5 characters = ~916 million combinations (recommended for shorter URLs)
+# 6 characters = ~56 billion combinations
+# 8 characters = ~218 trillion combinations (default, more collision-resistant)
+url_length = 5
+
+# Template path for page redirects.
+redirect_template_path = ""
+
+[server]
+# Server address
+# For ECS deployment: Use 0.0.0.0:8085 to listen on all interfaces
+# For local development: Use localhost:8085
+address = "0.0.0.0:8085"
+read_timeout = 5000
+write_timeout = 5000
+keepalive_timeout = 300000
+max_body_size = 5120000
+
+[cache]
+# Redis configuration
+# For ECS deployment: Use localhost:6379 since Redis runs as sidecar in same task
+# For local development: Use localhost:6379 (local Redis instance)
+address = "localhost:6379"
+# Password is optional. If using password, set via REDIS_PASSWORD secret in AWS Secrets Manager
+password = ""
+max_active = 500
+max_idle = 100
+timeout = 6000
+
+[shortcuts]
+# Predefined URL shortcuts that can be accessed via Chrome extension
+# Format: "shortcut/path" = "https://target-url.com/"
+# These shortcuts are loaded into Redis on server startup
+# Example:
+# "go/postly-dev" = "https://postly.external-gcp-ai-agents.deriv.dev/"
+# "go/prod-dashboard" = "https://dashboard.example.com/"
+
+# Google API Key for Gemini AI integration (quirky descriptions)
+# Can also be set via GOOGLE_API_KEY environment variable
+google_api_key = ""

@@ -1,0 +1,60 @@
+version: '3'
+
+# SECURITY NOTE: This docker-compose.yaml is for LOCAL DEVELOPMENT ONLY.
+# In production (ECS), the service uses HTTPS URLs from AWS Secrets Manager.
+# HTTP URLs are only permitted for localhost development.
+
+services:
+  app:
+    container_name: app
+    # must same with service name
+    image: app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8085:8085" # Expose backend API port
+    env_file:
+      - .env
+    environment:
+      # Server configuration
+      - SERVER_ADDRESS=0.0.0.0:8085
+      # BASE_URL: For local development only. Production uses HTTPS from AWS Secrets Manager.
+      # WARNING: HTTP is only allowed for localhost. Production deployments MUST use HTTPS.
+      - BASE_URL=${BASE_URL:-http://localhost:8085}
+      # Environment marker - used for security checks
+      - ENVIRONMENT=${ENVIRONMENT:-local}
+      # Redis configuration
+      - REDIS_ADDRESS=${REDIS_ADDRESS:-redis:6379}
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+      - REDIS_MAX_IDLE=${REDIS_MAX_IDLE:-100}
+      - REDIS_MAX_ACTIVE=${REDIS_MAX_ACTIVE:-500}
+      - REDIS_TIMEOUT=${REDIS_TIMEOUT:-6000}
+      # Google API Key for Gemini AI
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+    depends_on:
+      - redis
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'
+
+  redis:
+    container_name: redis
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: '0.25'
+
+volumes:
+  redis_data:
+    # Named volume for persistent Redis data
